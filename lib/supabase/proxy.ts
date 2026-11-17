@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/strichliste", "/padel"];
+const PUBLIC_PATHS = ["/login", "/strichliste"];
 
 export async function updateSession(request: NextRequest) {
   // The Shortcut endpoint verifies its own write-only bearer token.

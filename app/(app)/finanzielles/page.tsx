@@ -1,13 +1,15 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
-import { localDateKey } from "@/lib/dateUtils";
+import { todayKey } from "@/lib/dateUtils";
 import Link from "next/link";
 import {
   expensesByCategory,
   getTransactions,
+  getTransactionsSince,
   monthlyTrend,
   summarizeMonth,
 } from "@/lib/services/transactions";
 import { deleteTransaction } from "@/lib/actions/transactions";
+import { ConfirmSubmitButton } from "@/components/ui/ConfirmSubmitButton";
 import { ExpenseByCategoryChart, MonthlyTrendChart } from "@/components/charts/ExpenseCharts";
 import { NetWorthChart } from "@/components/charts/NetWorthChart";
 import { EmptyState } from "@/components/ui/Card";
@@ -19,13 +21,19 @@ function formatEuro(cents: number) {
 }
 
 export default async function FinanziellesPage() {
-  const transactions = await getTransactions();
-  const summary = summarizeMonth(transactions);
-  const categories = expensesByCategory(transactions);
-  const trend = monthlyTrend(transactions);
-  const netWorthSnapshots = await getNetWorthSnapshots();
+  const today = todayKey();
+  const [year, month] = today.split("-").map(Number);
+  const sinceKey = new Date(Date.UTC(year, month - 6, 1)).toISOString().slice(0, 10);
+  const reference = new Date(`${today}T12:00:00Z`);
+  const [transactions, periodTransactions, netWorthSnapshots] = await Promise.all([
+    getTransactions(),
+    getTransactionsSince(sinceKey),
+    getNetWorthSnapshots(),
+  ]);
+  const summary = summarizeMonth(periodTransactions, reference);
+  const categories = expensesByCategory(periodTransactions, reference);
+  const trend = monthlyTrend(periodTransactions, 6, reference);
   const latestNetWorth = netWorthSnapshots[netWorthSnapshots.length - 1];
-  const today = localDateKey();
 
   return (
     <>
@@ -123,15 +131,22 @@ export default async function FinanziellesPage() {
                 <td className="right">
                   <form action={deleteTransaction}>
                     <input type="hidden" name="id" value={t.id} />
-                    <button type="submit" className="btn ghost sm">
+                    <ConfirmSubmitButton
+                      message="Diese Buchung endgültig löschen?"
+                      className="btn ghost sm"
+                      aria-label="Buchung löschen"
+                    >
                       ✕
-                    </button>
+                    </ConfirmSubmitButton>
                   </form>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+      )}
+      {transactions.length > 0 && (
+        <p className="neka-empty">Die Liste zeigt bis zu 200 Buchungen. Diagramme und Monatskennzahlen berücksichtigen alle Buchungen der letzten sechs Kalendermonate.</p>
       )}
     </>
   );

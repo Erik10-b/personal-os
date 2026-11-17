@@ -78,6 +78,7 @@ export default function StrichlistePage() {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after client hydration
     setState(loadState());
     setHydrated(true);
   }, []);

@@ -2,6 +2,7 @@
 
 import { FocusEvent } from "react";
 import { addSet, deleteExercise, deleteSet, updateSet } from "@/lib/actions/training";
+import { ConfirmSubmitButton } from "@/components/ui/ConfirmSubmitButton";
 import { WorkoutExerciseWithSets } from "@/lib/services/training";
 import type { NormalizedSet } from "@/lib/trainingUtils";
 import { formatWeight } from "@/lib/trainingUtils";
@@ -63,9 +64,9 @@ export function SessionExerciseCard({
         </div>
         <form action={deleteExercise}>
           <input type="hidden" name="id" value={exercise.id} />
-          <button type="submit" className="btn ghost sm" title="Übung entfernen">
+          <ConfirmSubmitButton message="Übung mit allen Sätzen entfernen?" className="btn ghost sm" title="Übung entfernen">
             ✕
-          </button>
+          </ConfirmSubmitButton>
         </form>
       </div>
 

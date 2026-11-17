@@ -47,7 +47,7 @@ export function HealthConnection({ connected, ready }: { connected: boolean; rea
       <summary>iPhone-Kurzbefehl einrichten</summary>
       <p>Einmal in Apples App „Kurzbefehle“ anlegen. Beginne mit Schritten; Kalorien und Gewicht sind optional. Aktionsnamen können je nach iOS-Version leicht abweichen.</p>
       <ol>
-        <li><strong>Neuer Kurzbefehl → „Personal OS – Health“.</strong> Füge „Aktuelles Datum“ hinzu. Verwende denselben Zeitpunkt für zwei Aktionen „Datum formatieren“: einmal benutzerdefiniert <code>yyyy-MM-dd</code> (Variable <code>Tag</code>), einmal ISO 8601 mit Uhrzeit und Zeitzone (Variable <code>Zeitpunkt</code>).</li>
+        <li><strong>Neuer Kurzbefehl → „Personal OS - Health“.</strong> Füge „Aktuelles Datum“ hinzu. Verwende denselben Zeitpunkt für zwei Aktionen „Datum formatieren“: einmal benutzerdefiniert <code>yyyy-MM-dd</code> (Variable <code>Tag</code>), einmal ISO 8601 mit Uhrzeit und Zeitzone (Variable <code>Zeitpunkt</code>).</li>
         <li><strong>„Health-Daten suchen“:</strong> Typ „Schritte“, Startdatum „ist heute“. Begrenzung ausschalten. Wähle als Quelle genau <strong>ein</strong> Gerät, z. B. dein iPhone. iPhone und Watch zusammen können dieselben Schritte mehrfach enthalten. Bei einem späteren Gerätewechsel die Quelle anpassen.</li>
         <li><strong>Ergebnis prüfen.</strong> Mit „Wenn“ prüfen, ob die gefundenen Daten einen Wert haben. Falls leer: Hinweis „Keine Schritte gefunden – Health-Freigabe prüfen“ anzeigen und „Diesen Kurzbefehl stoppen“. Fehlende Freigaben nicht als null Schritte übertragen.</li>
         <li><strong>Werte addieren:</strong> Mit „Details von Health-Daten abrufen“ den „Wert“ aller gefundenen Einträge holen. „Statistik berechnen“ → „Summe“, danach auf ganze Zahlen runden. Ergebnis als Variable <code>Schritte</code> setzen.</li>
@@ -67,7 +67,7 @@ export function HealthConnection({ connected, ready }: { connected: boolean; rea
         <p>Alternativ erst die Schritte-Verbindung testen und Kalorien/Gewicht später ergänzen. Gewicht bleibt im Health-Bereich; manuelle Gewichtseinträge werden nicht überschrieben. Einheiten oder Kalorien werden nicht als zusätzliches Training angelegt.</p>
       </details>
       <details><summary>Später automatisch übertragen</summary>
-        <p>In „Kurzbefehle“ → „Automation“ eine persönliche Automation anlegen, z. B. beim Öffnen deiner Trainings-App oder zu einer Tageszeit. Aktion „Kurzbefehl ausführen“ → „Personal OS – Health“, wenn angeboten „Sofort ausführen“. Erst manuell testen. Bei gesperrtem iPhone kann Health-Zugriff ausbleiben; der Zeitstempel hier zeigt, ob eine Übertragung wirklich ankam.</p>
+        <p>In „Kurzbefehle“ → „Automation“ eine persönliche Automation anlegen, z. B. beim Öffnen deiner Trainings-App oder zu einer Tageszeit. Aktion „Kurzbefehl ausführen“ → „Personal OS - Health“, wenn angeboten „Sofort ausführen“. Erst manuell testen. Bei gesperrtem iPhone kann Health-Zugriff ausbleiben; der Zeitstempel hier zeigt, ob eine Übertragung wirklich ankam.</p>
         <p>Übertragen wird der heutige Zwischenstand. Ein Lauf am Abend enthält keine Schritte, die danach noch dazukommen. Für einen abgeschlossenen Vortag einen zweiten Durchlauf mit dem Zeitfilter „gestern“ und dem entsprechend formatierten Vortagsdatum erstellen; der Übertragungszeitpunkt bleibt aktuell.</p>
       </details>
     </details>

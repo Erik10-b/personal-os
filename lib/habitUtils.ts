@@ -1,36 +1,28 @@
-import { addDays, localDateKey } from "@/lib/dateUtils";
+import { addDaysToKey, todayKey } from "@/lib/dateUtils";
 
 export function getLastNDays(n: number): string[] {
-  const now = new Date();
-  const days: string[] = [];
-  for (let i = n - 1; i >= 0; i--) {
-    days.push(localDateKey(addDays(now, -i)));
-  }
-  return days;
+  const today = todayKey();
+  return Array.from({ length: n }, (_, index) => addDaysToKey(today, index - (n - 1)));
 }
 
 /** Alle Tage des aktuellen Kalendermonats, vom 1. bis heute (keine zukünftigen Tage). Für Statistiken/Trends. */
 export function getCurrentMonthDays(): string[] {
-  const now = new Date();
-  const days: string[] = [];
-  for (let d = 1; d <= now.getDate(); d++) {
-    days.push(localDateKey(new Date(now.getFullYear(), now.getMonth(), d)));
-  }
-  return days;
+  const today = todayKey();
+  const prefix = today.slice(0, 8);
+  const count = Number(today.slice(8, 10));
+  return Array.from({ length: count }, (_, index) => `${prefix}${String(index + 1).padStart(2, "0")}`);
 }
 
 /** Alle Tage des aktuellen Kalendermonats, vom 1. bis zum letzten Tag (inkl. zukünftiger Tage). Für die Matrix-Anzeige. */
 export function getCurrentMonthAllDays(): string[] {
-  const now = new Date();
-  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  const days: string[] = [];
-  for (let d = 1; d <= lastDay; d++) {
-    days.push(localDateKey(new Date(now.getFullYear(), now.getMonth(), d)));
-  }
-  return days;
+  const today = todayKey();
+  const [year, month] = today.split("-").map(Number);
+  const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const prefix = today.slice(0, 8);
+  return Array.from({ length: count }, (_, index) => `${prefix}${String(index + 1).padStart(2, "0")}`);
 }
 
 /** Heutiges Datum als YYYY-MM-DD (lokale Zeit). */
 export function getTodayKey(): string {
-  return localDateKey();
+  return todayKey();
 }

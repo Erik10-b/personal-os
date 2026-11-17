@@ -10,7 +10,7 @@ import { getMealsForDate, sumMacros } from "@/lib/services/meals";
 import { createMeal, deleteMeal } from "@/lib/actions/meals";
 import { EmptyState } from "@/components/ui/Card";
 
-import { localDateKey } from "@/lib/dateUtils";
+import { localDateKey, todayKey } from "@/lib/dateUtils";
 
 function shiftDate(date: string, days: number) {
   const d = new Date(date + "T00:00:00");
@@ -24,7 +24,7 @@ export default async function ErnaehrungPage({
   searchParams: Promise<{ date?: string }>;
 }) {
   const { date } = await searchParams;
-  const today = localDateKey();
+  const today = todayKey();
   const activeDate = date && validMealDate(date) ? date : today;
 
   const [meals, previousMeals, library] = await Promise.all([

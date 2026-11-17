@@ -1,12 +1,13 @@
 "use client";
 
-import { FocusEvent, PointerEvent, useEffect, useRef, useState } from "react";
+import { FocusEvent, PointerEvent, useRef, useState } from "react";
 import {
   deleteTemplateExercise,
   reorderTemplateExercises,
   updateTemplateExercise,
 } from "@/lib/actions/trainingTemplates";
 import { WorkoutTemplateExerciseRow } from "@/lib/types";
+import { ConfirmSubmitButton } from "@/components/ui/ConfirmSubmitButton";
 
 const numStyle: React.CSSProperties = {
   width: 34,
@@ -19,14 +20,17 @@ const sepStyle: React.CSSProperties = { fontSize: 10, color: "var(--text-tertiar
 
 /** Editierbare, per Drag & Drop sortierbare Übungsliste einer Vorlage. */
 export function TemplateExerciseList({
-  templateId,
   exercises,
 }: {
-  templateId: string;
   exercises: WorkoutTemplateExerciseRow[];
 }) {
   const [items, setItems] = useState(exercises);
-  useEffect(() => setItems(exercises), [exercises]);
+  const [previousExercises, setPreviousExercises] = useState(exercises);
+  // Keep local drag-and-drop order until the server provides a new list.
+  if (exercises !== previousExercises) {
+    setPreviousExercises(exercises);
+    setItems(exercises);
+  }
 
   const dragId = useRef<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
@@ -162,14 +166,15 @@ export function TemplateExerciseList({
 
           <form action={deleteTemplateExercise} style={{ position: "absolute", top: 8, right: 8 }}>
             <input type="hidden" name="id" value={ex.id} />
-            <button
-              type="submit"
+            <ConfirmSubmitButton
+              message={`${ex.name} aus dieser Vorlage entfernen?`}
               className="btn ghost sm"
               title="Übung entfernen"
+              aria-label={`${ex.name} aus der Vorlage entfernen`}
               style={{ padding: "0 4px", minHeight: 0, lineHeight: 1.6, fontSize: 13, flexShrink: 0 }}
             >
               ✕
-            </button>
+            </ConfirmSubmitButton>
           </form>
         </div>
       ))}

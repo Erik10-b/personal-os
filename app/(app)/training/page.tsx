@@ -1,11 +1,12 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
-import { localDateKey } from "@/lib/dateUtils";
+import { localDateKey, todayKey } from "@/lib/dateUtils";
 import Link from "next/link";
 import { collectExerciseNames, getPersonalBests, getWorkoutSessions } from "@/lib/services/training";
 import type { WorkoutSessionWithExercises } from "@/lib/services/training";
 import { getTemplates } from "@/lib/services/trainingTemplates";
 import type { WorkoutTemplateWithExercises } from "@/lib/services/trainingTemplates";
 import { deleteSession, reopenSession, startSession } from "@/lib/actions/training";
+import { ConfirmSubmitButton } from "@/components/ui/ConfirmSubmitButton";
 import { addTemplateExercise, createTemplate, deleteTemplate } from "@/lib/actions/trainingTemplates";
 import { EmptyState } from "@/components/ui/Card";
 import { TrainingProgress } from "@/components/training/TrainingProgress";
@@ -40,7 +41,7 @@ export default async function TrainingPage({
   const tab: Tab =
     rawTab === "verlauf" || rawTab === "fortschritt" || rawTab === "vorlagen" ? rawTab : "log";
 
-  const today = localDateKey();
+  const today = todayKey();
   const [sessions, templates] = await Promise.all([getWorkoutSessions(150), getTemplates()]);
 
   const openSessions = sessions.filter((s) => !s.completed_at);
@@ -318,7 +319,7 @@ function SessionCard({ session, insights, today }: { session: WorkoutSessionWith
           </form>
           <form action={deleteSession}>
             <input type="hidden" name="id" value={session.id} />
-            <button type="submit" className="btn ghost sm" aria-label={`${session.title || "Training"} vom ${formatDate(session.session_date)} löschen`}>✕</button>
+            <ConfirmSubmitButton message="Dieses Training mit allen Sätzen endgültig löschen?" className="btn ghost sm" aria-label={`${session.title || "Training"} vom ${formatDate(session.session_date)} löschen`}>✕</ConfirmSubmitButton>
           </form>
         </div>
       </div>
@@ -419,7 +420,7 @@ function FortschrittTab({
   return (
     <>
       <p className="neka-empty">Auswertung der zuletzt geladenen Trainings (maximal 150). Nur abgeschlossene Einheiten zählen.</p>
-      <TrainingOverview sessions={doneSessions} today={localDateKey()} />
+      <TrainingOverview sessions={doneSessions} today={todayKey()} />
       <TrainingProgress sessions={doneSessions} />
       <div className="card">
         <span className="habit-section-label">BESTLEISTUNGEN</span>
@@ -475,7 +476,7 @@ function VorlagenTab({ templates }: { templates: WorkoutTemplateWithExercises[] 
               <div style={{ fontSize: 10, color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}>
                 Ziehe am Griff, um Übungen umzusortieren. Änderungen werden automatisch gespeichert.
               </div>
-              <TemplateExerciseList templateId={template.id} exercises={template.exercises} />
+              <TemplateExerciseList exercises={template.exercises} />
 
               <form
                 action={addTemplateExercise}
@@ -512,9 +513,9 @@ function VorlagenTab({ templates }: { templates: WorkoutTemplateWithExercises[] 
 
               <form action={deleteTemplate} style={{ marginTop: 4 }}>
                 <input type="hidden" name="id" value={template.id} />
-                <button type="submit" className="btn ghost sm" style={{ color: "var(--danger)" }}>
+                <ConfirmSubmitButton message={`Vorlage „${template.name}“ endgültig löschen?`} className="btn ghost sm" style={{ color: "var(--danger)" }}>
                   Vorlage löschen
-                </button>
+                </ConfirmSubmitButton>
               </form>
             </div>
           </details>

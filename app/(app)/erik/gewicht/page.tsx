@@ -1,12 +1,12 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
-import { localDateKey } from "@/lib/dateUtils";
+import { todayKey } from "@/lib/dateUtils";
 import { getWeightLogs } from "@/lib/services/weight";
 import { logWeight } from "@/lib/actions/weight";
 import { WeightLineChart } from "@/components/charts/WeightLineChart";
 
 export default async function GewichtPage() {
   const logs = await getWeightLogs();
-  const today = localDateKey();
+  const today = todayKey();
   const latest = logs[logs.length - 1];
 
   return (

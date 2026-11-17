@@ -1,5 +1,5 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
-import { localDateKey } from "@/lib/dateUtils";
+import { todayKey } from "@/lib/dateUtils";
 import { getHabitsWithLogs } from "@/lib/services/habits";
 import { getWeightLogs } from "@/lib/services/weight";
 import { getTodos } from "@/lib/services/todos";
@@ -37,7 +37,7 @@ function SectionHead({ title, linkHref, linkLabel }: { title: string; linkHref?:
 }
 
 export default async function ErikPage() {
-  const today = localDateKey();
+  const today = todayKey();
 
   const [habits, weightLogs, todos, weekGoals, monthGoals, todayMeals] = await Promise.all([
     getHabitsWithLogs(31),

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getNote } from "@/lib/services/notes";
 import { deleteNote, updateNote } from "@/lib/actions/notes";
+import { ConfirmSubmitButton } from "@/components/ui/ConfirmSubmitButton";
 
 export default async function NotizDetailPage({
   params,
@@ -46,9 +47,9 @@ export default async function NotizDetailPage({
 
       <form action={deleteNote} style={{ marginTop: "var(--space-6)" }}>
         <input type="hidden" name="id" value={note.id} />
-        <button type="submit" className="btn danger">
+        <ConfirmSubmitButton message="Diese Notiz endgültig löschen?" className="btn danger">
           Notiz löschen
-        </button>
+        </ConfirmSubmitButton>
       </form>
     </>
   );

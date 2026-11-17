@@ -1,9 +1,9 @@
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { createTransaction } from "@/lib/actions/transactions";
-import { localDateKey } from "@/lib/dateUtils";
+import { todayKey } from "@/lib/dateUtils";
 
 export default function NeueTransaktionPage() {
-  const today = localDateKey();
+  const today = todayKey();
 
   return (
     <>

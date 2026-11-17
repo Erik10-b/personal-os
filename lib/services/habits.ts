@@ -1,4 +1,4 @@
-import { localDateKey } from "@/lib/dateUtils";
+import { addDaysToKey, todayKey } from "@/lib/dateUtils";
 import { createClient } from "@/lib/supabase/server";
 import { HabitLogRow, HabitRow } from "@/lib/types";
 
@@ -18,13 +18,10 @@ export async function getHabitsWithLogs(days = 28): Promise<HabitWithLogs[]> {
   if (habitsError) throw habitsError;
   if (!habits || habits.length === 0) return [];
 
-  const since = new Date();
-  since.setDate(since.getDate() - days);
-
   const { data: logs, error: logsError } = await supabase
     .from("habit_logs")
     .select("*")
-    .gte("log_date", localDateKey(since));
+    .gte("log_date", addDaysToKey(todayKey(), -days));
 
   if (logsError) throw logsError;
 

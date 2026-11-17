@@ -62,3 +62,11 @@ PGLITE_MODULE=/tmp/health-pg/node_modules/@electric-sql/pglite/dist/index.js nod
 ```
 
 Die Tests prüfen wiederholte Migration, anonyme Leseverbote, Benutzertrennung, fehlende/ungültige Schlüssel, Rotation/Widerruf, doppelte und verspätete Übertragungen sowie Teilupdates. Echte HealthKit-Daten und iOS-Automationen benötigen den abschließenden Test auf dem iPhone.
+
+## Start aus dem OS
+
+Home zeigt die heutigen Schritte (Europe/Berlin) anstelle der Routinen-Kennzahl neben dem Monatssaldo. Ohne heutigen Import erscheint ein Gedankenstrich, auch wenn gestern Daten vorliegen; echte null Schritte bleiben als 0 sichtbar.
+
+„Health synchronisieren“ auf Home oder im Health-Bereich öffnet `shortcuts://run-shortcut?name=Personal%20OS%20-%20Health`. Der installierte Kurzbefehl muss exakt **Personal OS - Health** heißen (normaler Bindestrich). Der Button übergibt keinen Schlüssel; dieser bleibt im bestehenden Kurzbefehl. Auf einem Gerät ohne Apples Kurzbefehle funktioniert dieser Aufruf nicht.
+
+Beim Zurückkehren ins OS werden die Daten neu geladen. Das Öffnen des Kurzbefehls selbst bestätigt keinen erfolgreichen Import. Für die erste Prüfung den Lauf am iPhone durchführen, danach im OS den neuen Tagesstand kontrollieren. Routinen bleiben im Routinen-Bereich auf Home erhalten.

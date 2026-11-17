@@ -36,3 +36,12 @@
 .health-shortcut-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; padding: 16px 20px; border: 1px solid var(--border-subtle); border-radius: 14px; color: var(--text-primary); background: var(--club-glow-3); text-decoration: none; }
 .health-shortcut-link small { color: var(--text-secondary); display: block; margin-top: 4px; }
 @media(max-width: 560px) { .health-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .health-metrics article:last-child { grid-column: 1 / -1; } .health-page .card { padding: 18px; } .health-actions .btn { flex: 1 1 170px; } }
+.health-home-card .neka-metric-head { color: inherit; text-decoration: none; }
+.health-home-card .health-home-status { font-size: 11px; line-height: 1.4; opacity: .75; margin: 14px 0 10px; }
+.health-sync-compact { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 10px; min-height: 44px; font-size: 11px; font-weight: 600; line-height: 1.3; border: 1px solid currentColor; border-radius: 12px; color: inherit; text-decoration: none; }
+.health-sync-compact:hover { background: #ffffff30; }
+.health-sync-compact:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.health-sync-compact svg { flex-shrink: 0; }
+.health-sync-panel { display: grid; gap: 16px; }
+.health-sync-panel .btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.health-sync-panel small { color: var(--text-secondary); line-height: 1.5; }

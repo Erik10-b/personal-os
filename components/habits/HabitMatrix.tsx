@@ -2,6 +2,7 @@ import { OptimisticToggle } from "@/components/ui/OptimisticToggle";
 import { HabitWithLogs } from "@/lib/services/habits";
 import { archiveHabit, toggleHabitLog } from "@/lib/actions/habits";
 import { getTodayKey } from "@/lib/habitUtils";
+import { ConfirmSubmitButton } from "@/components/ui/ConfirmSubmitButton";
 
 export function HabitMatrix({ habits, days }: { habits: HabitWithLogs[]; days: string[] }) {
   const dayLabels = days.map((d) => new Date(d + "T00:00:00").getDate().toString().padStart(2, "0"));
@@ -70,9 +71,9 @@ export function HabitMatrix({ habits, days }: { habits: HabitWithLogs[]; days: s
                   <td className="hm-td-cell">
                     <form action={archiveHabit} style={{ display: "inline-block", lineHeight: 0 }}>
                       <input type="hidden" name="id" value={habit.id} />
-                      <button type="submit" className="habit-archive-btn" title="Archivieren" aria-label="Habit archivieren">
+                      <ConfirmSubmitButton message="Habit archivieren? Es verschwindet aus den aktiven Ansichten." className="habit-archive-btn" title="Archivieren" aria-label="Habit archivieren">
                         ×
-                      </button>
+                      </ConfirmSubmitButton>
                     </form>
                   </td>
                 </tr>

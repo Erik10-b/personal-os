@@ -178,39 +178,3 @@ export interface WorkoutTemplateExerciseRow {
   order_index: number;
   created_at: string;
 }
-
-export interface PadelPlayerRow {
-  id: string;
-  slot: number;
-  name: string;
-  created_at: string;
-}
-
-export interface PadelTournamentRow {
-  id: true;
-  finished: boolean;
-  updated_at: string;
-}
-
-export interface PadelRoundRow {
-  id: string;
-  round_number: number;
-  created_at: string;
-}
-
-export interface PadelSet {
-  a: number;
-  b: number;
-}
-
-export interface PadelMatchRow {
-  id: string;
-  round_id: string;
-  match_number: 1 | 2;
-  team1_player1: string;
-  team1_player2: string;
-  team2_player1: string;
-  team2_player2: string;
-  sets: PadelSet[];
-  created_at: string;
-}
