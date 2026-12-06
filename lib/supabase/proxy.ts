@@ -1,7 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/strichliste", "/padel"];
+// /api/capture prüft selbst per Bearer-Token (Hermes-Agent), daher ohne Login-Umleitung.
+const PUBLIC_PATHS = ["/login", "/strichliste", "/padel", "/api/capture"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

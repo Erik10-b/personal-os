@@ -42,6 +42,7 @@ next-env.d.ts
 
 .vercel
 .env*
+!.env.local.example
 
 # Persönliche Trainingsdaten (nur lokal, nicht ins öffentliche Repo)
 supabase/seed_training_import.sql
