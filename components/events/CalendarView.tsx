@@ -15,6 +15,7 @@ function toDateKey(d: Date) {
 
 function pillClassFor(event: EventRow): string {
   const cat = (event.category ?? "").toLowerCase();
+  if (cat.startsWith("outlook")) return "arbeit";
   if (cat.includes("fußball") || cat.includes("fussball")) return "spiel";
   if (cat.includes("uni")) return "training";
   if (cat.includes("persönlich") || cat.includes("persoenlich")) return "geburtstag";

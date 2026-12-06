@@ -21,6 +21,12 @@ export function EventsPageClient({
   const [mode, setMode] = useState<"calendar" | "list">("calendar");
   const [selectedDate, setSelectedDate] = useState<string | undefined>(undefined);
 
+  // Outlook-Termine sind schreibgeschützt (nicht in Supabase) → kein Formular öffnen.
+  const openEvent = (event: EventRow) => {
+    if (event.id.startsWith("outlook:")) return;
+    setEditing(event);
+  };
+
   return (
     <>
       <div className="page-head">
@@ -54,10 +60,10 @@ export function EventsPageClient({
         <CalendarView
           events={events}
           onSelectDay={(dateKey) => setSelectedDate(dateKey)}
-          onSelectEvent={(event) => setEditing(event)}
+          onSelectEvent={openEvent}
         />
       ) : (
-        <EventList events={events} onSelect={(event) => setEditing(event)} />
+        <EventList events={events} onSelect={openEvent} />
       )}
 
       {editing && (

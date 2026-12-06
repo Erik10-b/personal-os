@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { summarizeMonth } from "./transactions";
+import { getOutlookEvents } from "./outlook";
 import {
   EventRow,
   HabitRow,
@@ -39,7 +40,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     return localDateStr(d);
   });
 
-  const [eventsRes, todosRes, keyTodosRes, habitsRes, habitLogsRes, weightRes, txRes] =
+  const [eventsRes, todosRes, keyTodosRes, habitsRes, habitLogsRes, weightRes, txRes, outlookEvents] =
     await Promise.all([
       // Alle Termine, die heute berühren — auch mehrtägige, die früher begonnen haben
       supabase
@@ -78,7 +79,20 @@ export async function getDashboardData(): Promise<DashboardData> {
         .from("transactions")
         .select("*")
         .gte("occurred_on", localDateStr(startOfMonth)),
+      getOutlookEvents(startOfDay, endOfDay),
     ]);
+
+  // Outlook-Termine mit derselben Regel wie die events-Abfrage oben filtern
+  const dayStart = startOfDay.getTime();
+  const dayEnd = endOfDay.getTime();
+  const outlookToday = outlookEvents.filter((event) => {
+    const start = new Date(event.starts_at).getTime();
+    if (start >= dayEnd) return false;
+    return event.ends_at ? new Date(event.ends_at).getTime() >= dayStart : start >= dayStart;
+  });
+  const todayEvents = [...((eventsRes.data ?? []) as EventRow[]), ...outlookToday].sort(
+    (a, b) => new Date(a.starts_at).getTime() - new Date(b.starts_at).getTime()
+  );
 
   const habits = (habitsRes.data ?? []) as HabitRow[];
   const logRows = (habitLogsRes.data ?? []) as { habit_id: string; log_date: string }[];
@@ -91,7 +105,7 @@ export async function getDashboardData(): Promise<DashboardData> {
   }
 
   return {
-    todayEvents: (eventsRes.data ?? []) as EventRow[],
+    todayEvents,
     dueTodos: (todosRes.data ?? []) as TodoRow[],
     keyTodos: (keyTodosRes.data ?? []) as TodoRow[],
     habits: habits.map((habit) => {
