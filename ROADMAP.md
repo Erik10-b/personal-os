@@ -21,7 +21,7 @@
 | Zugriffsschutz: nur Eriks Telegram-ID | ✅ per `TELEGRAM_ALLOWED_USERS` (beim Setup prüfen) + Capture-Token |
 | Erfolgsbestätigung erst nach Speichern | ✅ Skill bestätigt nur bei `ok: true` |
 | Automatische Tests | ✅ `npm test` (Vitest: Route, Duplikate, Zeitzonen) + `hermes/tests` (capture.py mit Mock-Server) |
-| Duplikatschutz | ✅ Code fertig: `idempotency_key` + Tabelle `capture_keys` (race-sicher). Skill: `tg:<chat>:<msg>:<n>`, sonst sha256 aus Typ/Titel/Datum/Erfassungstag. **Offen: Migration 0013 ausführen** |
+| Duplikatschutz | ✅ Code fertig: `idempotency_key` + Tabelle `capture_keys` (race-sicher). Skill: `tg:<chat>:<msg>:<n>`, sonst sha256 aus Typ/Titel/Datum/Erfassungstag. Migration 0013 ausgeführt (07.12.2026) |
 | Nichts geht verloren bei Ausfall | ✅ `capture.py`: 3 Neuversuche (2/4/8 s, gleicher Schlüssel), danach Warteschlange `pending.jsonl`; Abendübersicht versucht erneut und meldet Ergebnis mit Originalinhalt |
 | Log-Datei schlank + bereinigt | ✅ Log nur `at, id, type, title, due_date/starts_at`; Log + Warteschlange: Einträge > 7 Tage werden bei jedem Aufruf entfernt |
 | Zeitzone Europe/Berlin auf Vercel | ✅ für /heute, Termine, Outlook-Fenster, Capture (TASK-004, 006, Teile von 005). 🟡 Rest von TASK-005 (Habits, Gewicht, Ernährung, Finanzen, Training) offen |
