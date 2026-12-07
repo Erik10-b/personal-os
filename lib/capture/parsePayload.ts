@@ -30,7 +30,9 @@ export type CaptureItem =
       content: string;
     };
 
-export type ParseResult = { ok: true; item: CaptureItem } | { ok: false; error: string };
+export type ParseResult =
+  | { ok: true; item: CaptureItem; idempotencyKey: string | null }
+  | { ok: false; error: string };
 
 const TODO_AREAS: TodoArea[] = ["erik", "arbeit"];
 const EVENT_AREAS: EventArea[] = ["allgemein", "fussball"];
@@ -74,6 +76,17 @@ export function parseCapturePayload(body: unknown): ParseResult {
     return { ok: false, error: "body muss ein Objekt sein" };
   }
   const b = body as Record<string, unknown>;
+
+  // Optionaler Duplikatschutz-Schlüssel (z. B. "tg:<chat>:<msg>:<n>" oder ein sha256-Hash).
+  const idempotencyKey = optionalText(b.idempotency_key, 200);
+  if (idempotencyKey === undefined) {
+    return { ok: false, error: "idempotency_key ungültig (1–200 Zeichen)" };
+  }
+  const item = parseItem(b);
+  return item.ok ? { ...item, idempotencyKey } : item;
+}
+
+function parseItem(b: Record<string, unknown>): { ok: true; item: CaptureItem } | { ok: false; error: string } {
 
   if (b.type === "todo") {
     const title = text(b.title, 200);
