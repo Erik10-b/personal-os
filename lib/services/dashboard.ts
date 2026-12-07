@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { summarizeMonth } from "./transactions";
 import { getOutlookEvents } from "./outlook";
+import { addDaysToKey, startOfDayUtc, todayKey } from "@/lib/dateUtils";
 import {
   EventRow,
   HabitRow,
@@ -20,25 +21,17 @@ export interface DashboardData {
   todayStr: string;
 }
 
-import { localDateKey as localDateStr } from "@/lib/dateUtils";
-
 export async function getDashboardData(): Promise<DashboardData> {
   const supabase = await createClient();
 
-  const now = new Date();
-  const todayStr = localDateStr(now);
-  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const endOfDay = new Date(startOfDay);
-  endOfDay.setDate(endOfDay.getDate() + 1);
-
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  // Alles in Europe/Berlin, auch wenn der Server (Vercel) in UTC läuft.
+  const todayStr = todayKey();
+  const startOfDay = startOfDayUtc(todayStr);
+  const endOfDay = startOfDayUtc(addDaysToKey(todayStr, 1));
+  const monthStartKey = `${todayStr.slice(0, 8)}01`;
 
   // Habit-Fenster: vorgestern, gestern, heute, morgen
-  const habitDays = [-2, -1, 0, 1].map((offset) => {
-    const d = new Date(startOfDay);
-    d.setDate(d.getDate() + offset);
-    return localDateStr(d);
-  });
+  const habitDays = [-2, -1, 0, 1].map((offset) => addDaysToKey(todayStr, offset));
 
   const [eventsRes, todosRes, keyTodosRes, habitsRes, habitLogsRes, weightRes, txRes, outlookEvents] =
     await Promise.all([
@@ -78,7 +71,7 @@ export async function getDashboardData(): Promise<DashboardData> {
       supabase
         .from("transactions")
         .select("*")
-        .gte("occurred_on", localDateStr(startOfMonth)),
+        .gte("occurred_on", monthStartKey),
       getOutlookEvents(startOfDay, endOfDay),
     ]);
 
@@ -116,7 +109,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     }),
     habitDays,
     latestWeight: ((weightRes.data ?? [])[0] ?? null) as WeightLogRow | null,
-    month: summarizeMonth((txRes.data ?? []) as TransactionRow[]),
+    month: summarizeMonth((txRes.data ?? []) as TransactionRow[], new Date(`${todayStr}T12:00:00Z`)),
     todayStr,
   };
 }

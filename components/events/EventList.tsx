@@ -2,6 +2,7 @@
 
 import { EventRow } from "@/lib/types";
 import { EmptyState } from "@/components/ui/Card";
+import { APP_TIME_ZONE } from "@/lib/dateUtils";
 
 function formatDayHeading(date: Date): string {
   return date.toLocaleDateString("de-DE", {
@@ -9,11 +10,12 @@ function formatDayHeading(date: Date): string {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
+    timeZone: APP_TIME_ZONE,
   });
 }
 
 function formatTime(date: Date): string {
-  return date.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  return date.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: APP_TIME_ZONE });
 }
 
 export function EventList({

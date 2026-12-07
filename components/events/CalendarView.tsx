@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { EventRow } from "@/lib/types";
+import { APP_TIME_ZONE } from "@/lib/dateUtils";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 
@@ -192,7 +193,7 @@ export function CalendarView({
                   onClick={() => onSelectEvent(event)}
                 >
                   <div className="cal-event-time">
-                    {new Date(event.starts_at).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}
+                    {new Date(event.starts_at).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: APP_TIME_ZONE })}
                   </div>
                   <div className="cal-event-info">
                     <div className="cal-event-title">{event.title}</div>
