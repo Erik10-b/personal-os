@@ -5,9 +5,13 @@ import { getTodos } from "@/lib/services/todos";
 import { createNote, togglePinNote } from "@/lib/actions/notes";
 import { TodoList } from "@/components/todos/TodoList";
 import { EmptyState } from "@/components/ui/Card";
+import { isInboxNote } from "@/lib/inbox";
 
 export default async function ArbeitPage() {
-  const [notes, todos] = await Promise.all([getNotes(), getTodos("arbeit")]);
+  const [allNotes, todos] = await Promise.all([getNotes(), getTodos("arbeit")]);
+  // Inbox-Notizen leben auf /heute, hier nur als Hinweis.
+  const inboxCount = allNotes.filter((note) => isInboxNote(note.title)).length;
+  const notes = allNotes.filter((note) => !isInboxNote(note.title));
 
   return (
     <>
@@ -36,6 +40,11 @@ export default async function ArbeitPage() {
             </SubmitButton>
           </form>
 
+          {inboxCount > 0 && (
+            <p style={{ fontSize: 12, color: "var(--text-secondary)", marginBottom: "var(--space-3)" }}>
+              📥 {inboxCount} in der Inbox → <Link href="/heute" style={{ color: "var(--club)" }}>/heute</Link>
+            </p>
+          )}
           {notes.length === 0 ? (
             <EmptyState>Noch keine Notizen.</EmptyState>
           ) : (

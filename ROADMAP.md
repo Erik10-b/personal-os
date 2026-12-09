@@ -13,6 +13,7 @@
 - [x] Outlook-Kalender per ICS, nur lesend (privater Outlook.com-Kalender)
 - [ ] Hermes auf Oracle + Telegram-Bot live (`../hermes/SETUP.md`)
 - [ ] Abendübersicht 20:00 per Telegram
+- [x] Inbox-Ansicht auf /heute (Sammelbecken aus der Erfassung-zu-Kalender-Methode)
 
 **Ausnahme:** Wochen-/Tagesansicht im Kalender (bewusst entschieden 09.12.2026)
 

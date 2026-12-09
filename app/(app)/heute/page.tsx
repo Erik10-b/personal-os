@@ -11,11 +11,13 @@ import { toggleTodo } from "@/lib/actions/todos";
 import { toggleGoal } from "@/lib/actions/goals";
 import { ActivityFeed } from "@/components/activity/ActivityFeed";
 import { Avatar } from "@/components/ui/Avatar";
+import { InboxCard } from "@/components/inbox/InboxCard";
+import { getInboxNotes } from "@/lib/services/notes";
 
 const euro = (value: number) => (value / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 export default async function HeutePage() {
-  const [data, activity, snapshots, goals, meals] = await Promise.all([getDashboardData(), getRecentActivity(4), getNetWorthSnapshots(2), getGoals("week"), getMealsForDate(todayKey())]);
+  const [data, activity, snapshots, goals, meals, inbox] = await Promise.all([getDashboardData(), getRecentActivity(4), getNetWorthSnapshots(2), getGoals("week"), getMealsForDate(todayKey()), getInboxNotes()]);
   const done = data.habits.filter(h => h.doneToday).length;
   const percent = data.habits.length ? Math.round(done / data.habits.length * 100) : 0;
   const macros = sumMacros(meals);
@@ -37,6 +39,7 @@ export default async function HeutePage() {
       </div>
     </div>
     <nav className="neka-quick" aria-label="Schnell erfassen"><span>Schnell erfassen</span><Link href="/erik/todos">+ Aufgabe</Link><Link href="/termine">+ Termin</Link><Link href="/finanzielles/neu">+ Buchung</Link><Link href="/erik/ernaehrung">+ Mahlzeit</Link></nav>
+    <InboxCard notes={inbox}/>
     <div className="neka-bottom-grid">
       <section className="neka-panel"><div className="neka-section-title"><h2><Link href="/termine?view=tag">Dein Tagesplan</Link></h2><Link href="/termine" aria-label="Termin hinzufügen">+</Link></div><div className="neka-timeline">{data.todayEvents.length ? data.todayEvents.map(event => <Link href="/termine?view=tag" key={event.id} className="neka-event"><i style={{background:event.color ?? "#a6bf9d"}}/><div><strong>{event.title}</strong><span>{todayKey(new Date(event.starts_at)) < data.todayStr ? "Seit früher" : formatTimeInAppZone(event.starts_at)}{event.ends_at ? ` – ${formatTimeInAppZone(event.ends_at)}` : ""}</span></div><small>{event.category ?? "Termin"}</small></Link>) : <p className="neka-empty">Keine Termine heute.<br/><Link href="/termine">Termin hinzufügen <span className="desktop-arrow" aria-hidden="true">↗</span></Link></p>}</div><div className="neka-section-title neka-subheading"><h2>Aufgaben</h2><Link href="/erik/todos">Alle <span className="desktop-arrow" aria-hidden="true">↗</span></Link></div>{focusTodos.length ? focusTodos.slice(0,5).map(todo => <div className="neka-check-row" key={todo.id}><OptimisticToggle action={toggleTodo} values={{ id: todo.id, area: todo.area }} checked={false} field="done" label={todo.title}/><span>{todo.title}</span>{todo.due_date && <small>{todo.due_date < data.todayStr ? "überfällig" : "heute"}</small>}</div>) : <p className="neka-empty">Keine fälligen oder markierten Aufgaben.</p>}</section>
       <section className="neka-panel"><div className="neka-section-title"><h2>Routinen</h2><Link href="/erik/habits">Routinen <span className="desktop-arrow" aria-hidden="true">↗</span></Link></div>{data.habits.length ? data.habits.map(({habit,doneToday}) => <div className="neka-check-row" key={habit.id}><OptimisticToggle action={toggleHabitLog} values={{ habit_id: habit.id, log_date: data.todayStr }} checked={doneToday} field="checked" label={habit.name + " · " + data.todayStr}/><span>{habit.name}</span><small>{doneToday ? "Erledigt" : "Heute"}</small></div>) : <p className="neka-empty"><Link href="/erik/habits">Routine hinzufügen <span className="desktop-arrow" aria-hidden="true">↗</span></Link></p>}<div className="neka-section-title neka-subheading"><h2>Deine Woche</h2><Link href="/erik/goals">Ziele <span className="desktop-arrow" aria-hidden="true">↗</span></Link></div>{openGoals.length ? openGoals.slice(0,3).map(goal => <div className="neka-check-row" key={goal.id}><OptimisticToggle action={toggleGoal} values={{ id: goal.id }} checked={false} field="done" label={goal.title}/><span>{goal.title}</span></div>) : <p className="neka-empty">Keine offenen Wochenziele.</p>}</section>
