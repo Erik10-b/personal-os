@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { EventRow } from "@/lib/types";
 import { APP_TIME_ZONE } from "@/lib/dateUtils";
+import { routineEventIds } from "@/lib/calendar/routines";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const ROUTINES_KEY = "personal-os.termine.routinen";
@@ -51,7 +52,7 @@ export function CalendarView({
   const today = new Date();
   const [cursor, setCursor] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [selected, setSelected] = useState(toDateKey(today));
-  // Wiederkehrende Outlook-Termine (Routinen) im Monatsraster standardmäßig ausblenden.
+  // Routinen im Monatsraster standardmäßig ausblenden.
   const [showRoutines, setShowRoutines] = useState(false);
 
   useEffect(() => {
@@ -93,6 +94,9 @@ export function CalendarView({
     }
     return map;
   }, [events]);
+
+  // Routinen: Outlook-Serien oder Titel ≥ 3× in derselben Woche (lib/calendar/routines.ts)
+  const routineIds = useMemo(() => routineEventIds(events), [events]);
 
   const days = useMemo(() => buildMonthGrid(cursor.getFullYear(), cursor.getMonth()), [cursor]);
   const monthLabel = cursor.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
@@ -161,7 +165,7 @@ export function CalendarView({
               const isToday = key === toDateKey(today);
               const isSelected = key === selected;
               // Detailspalte zeigt weiter ALLE Termine; im Raster nur nicht wiederkehrende (außer eingeblendet)
-              const shown = showRoutines ? dayEvents : dayEvents.filter((event) => !event.recurring);
+              const shown = showRoutines ? dayEvents : dayEvents.filter((event) => !routineIds.has(event.id));
               const visiblePills = shown.slice(0, 2);
               const more = shown.length - visiblePills.length;
 
