@@ -15,7 +15,7 @@
 - [ ] Abendübersicht 20:00 per Telegram
 - [x] Inbox-Ansicht auf /heute (Sammelbecken aus der Erfassung-zu-Kalender-Methode)
 
-**Ausnahme:** Wochen-/Tagesansicht im Kalender (bewusst entschieden 09.12.2026), inkl. Kalenderfarben nach Terminart (09.12.2026)
+**Ausnahme:** Wochen-/Tagesansicht im Kalender (bewusst entschieden 09.12.2026), inkl. Kalenderfarben nach Terminart (09.12.2026); Mobile Tagesansicht als Timeline (09.12.2026)
 
 **Stabilisierung (erlaubt trotz Freeze):**
 

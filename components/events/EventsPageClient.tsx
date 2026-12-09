@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { EventArea, EventRow } from "@/lib/types";
 import { EventList } from "./EventList";
 import { EventForm } from "./EventForm";
 import { CalendarView } from "./CalendarView";
 import { TimeGridView } from "./TimeGridView";
+import { DayTimeline } from "./DayTimeline";
 import { addDaysToKey, todayKey } from "@/lib/dateUtils";
 import { dayTitle, weekDays, weekTitle } from "@/lib/calendar/layout";
 
@@ -22,6 +23,15 @@ const MODES: { mode: Mode; label: string }[] = [
 const VIEW_PARAM: Record<string, Mode> = { monat: "month", woche: "week", tag: "day", liste: "list" };
 const STORAGE_KEY = "personal-os.termine.ansicht";
 const MOBILE_QUERY = "(max-width: 767px)";
+
+/** Fensterbreite unter 768 px? Auf dem Server immer false (Desktop-Raster), im Browser live. */
+function subscribeMobile(onChange: () => void) {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+const isMobileNow = () => window.matchMedia(MOBILE_QUERY).matches;
+const isMobileOnServer = () => false;
 
 function isMode(value: unknown): value is Mode {
   return MODES.some((m) => m.mode === value);
@@ -84,6 +94,10 @@ export function EventsPageClient({
     setEditing("new");
   };
 
+  const isMobile = useSyncExternalStore(subscribeMobile, isMobileNow, isMobileOnServer);
+  // Mobil ersetzt die Timeline das Stundenraster der Tagesansicht.
+  const showTimeline = mode === "day" && isMobile;
+
   const step = mode === "week" ? 7 : 1;
   const gridDays = useMemo(() => (mode === "week" ? weekDays(anchor) : [anchor]), [mode, anchor]);
 
@@ -123,7 +137,10 @@ export function EventsPageClient({
           onSelectEvent={openEvent}
         />
       )}
-      {(mode === "week" || mode === "day") && (
+      {showTimeline && (
+        <DayTimeline events={events} dateKey={anchor} onSelectDay={setAnchor} onSelectEvent={openEvent} />
+      )}
+      {(mode === "week" || (mode === "day" && !showTimeline)) && (
         <TimeGridView
           key={mode}
           days={gridDays}

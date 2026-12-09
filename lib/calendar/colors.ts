@@ -54,6 +54,6 @@ export function isOutlookEvent(event: Pick<EventRow, "id">): boolean {
 }
 
 /** CSS-Klasse für Outlook-Termine (z. B. "tg-kind-sport"), sonst null → bisherige Farbe. */
-export function kindClassFor(event: Pick<EventRow, "id" | "title">, prefix: "tg" | "cal"): string | null {
+export function kindClassFor(event: Pick<EventRow, "id" | "title">, prefix: "tg" | "cal" | "tl"): string | null {
   return isOutlookEvent(event) ? `${prefix}-kind-${eventKind(event.title)}` : null;
 }
