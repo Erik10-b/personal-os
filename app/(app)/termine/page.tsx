@@ -3,7 +3,12 @@ import { getOutlookEvents } from "@/lib/services/outlook";
 import { addDays } from "@/lib/dateUtils";
 import { EventsPageClient } from "@/components/events/EventsPageClient";
 
-export default async function TerminePage() {
+export default async function TerminePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const { view } = await searchParams;
   const now = new Date();
   const [ownEvents, outlookEvents] = await Promise.all([
     getEvents("allgemein"),
@@ -19,6 +24,7 @@ export default async function TerminePage() {
       title="Termine"
       description="Alle allgemeinen Termine, chronologisch sortiert."
       events={events}
+      initialView={view}
     />
   );
 }

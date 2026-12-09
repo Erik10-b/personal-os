@@ -155,6 +155,7 @@ export async function getOutlookEvents(from: Date, to: Date): Promise<EventRow[]
           color: null,
           created_at: startsAt,
           updated_at: startsAt,
+          recurring: instance.isRecurring || Boolean(base.rrule),
         });
       }
     }

@@ -1549,3 +1549,57 @@ body:has(.auth-shell) { padding-bottom:0; }
 .workout-effort-slider::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 40px; height: 40px; margin-top: -15px; border: 7px solid #f5ca20; background: white; border-radius: 50%; box-shadow: 0 3px 12px #0004; }
 .workout-effort-slider::-moz-range-track { height: 10px; background: transparent; }
 .workout-effort-slider::-moz-range-thumb { width: 28px; height: 28px; border: 7px solid #f5ca20; background: white; border-radius: 50%; }
+
+/* ═══ Kalender: Wochen- und Tagesansicht (TimeGridView, nur .tg-*) ═══ */
+.tg-title { min-width: 0; }
+.tg-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-2xl); padding: var(--space-3); overflow-x: auto; --tg-gutter: 48px; --tg-hour: 48px; }
+.tg-inner { min-width: 0; }
+.tg-week .tg-inner { min-width: 620px; }
+.tg-head { display: grid; grid-template-columns: var(--tg-gutter) 1fr; border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-2); }
+.tg-head-days { display: grid; gap: 0; }
+.tg-head-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-1) 0; }
+.tg-head-weekday { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em; color: var(--text-tertiary); }
+.tg-head-day.weekend .tg-head-weekday { color: var(--orange); }
+.tg-head-num { font-size: 16px; font-weight: 700; line-height: 1; color: var(--text-primary); width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-full); }
+.tg-head-day.today .tg-head-num { background: var(--club); color: var(--text-inverse); }
+
+.tg-allday { display: grid; grid-template-columns: var(--tg-gutter) 1fr; border-bottom: 1px solid var(--border-subtle); padding: var(--space-1) 0; }
+.tg-gutter-label { font-family: var(--font-mono); font-size: 8.5px; color: var(--text-tertiary); letter-spacing: 0.04em; padding-top: 6px; }
+.tg-allday-track { position: relative; }
+.tg-allday-item { position: absolute; height: 20px; padding: 0 var(--space-2); border-radius: var(--radius-xs); font: inherit; font-size: 11px; font-weight: 600; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--evt-bg, var(--bg-surface-3)); color: var(--evt-color, var(--text-secondary)); border: 1px solid var(--evt-border, transparent); cursor: pointer; }
+.tg-allday-item.cont-before { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.tg-allday-item.cont-after { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+
+.tg-scroll { max-height: min(70vh, 640px); overflow-y: auto; overscroll-behavior: contain; }
+.tg-body { position: relative; display: grid; grid-template-columns: var(--tg-gutter) 1fr; }
+.tg-gutter { position: relative; }
+.tg-hour { position: absolute; left: 0; right: var(--space-2); transform: translateY(-50%); font-family: var(--font-mono); font-feature-settings: "tnum" 1; font-size: 9.5px; color: var(--text-tertiary); text-align: right; }
+.tg-hour:first-child { transform: none; }
+.tg-columns { display: grid; position: relative; background-image: repeating-linear-gradient(to bottom, var(--border-subtle) 0 1px, transparent 1px var(--tg-hour)); }
+.tg-col { position: relative; border-left: 1px solid var(--border-subtle); cursor: copy; }
+.tg-col.today { background: var(--club-glow-3); }
+
+.tg-event { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 3px var(--space-1) 3px 7px; overflow: hidden; text-align: left; font: inherit; border-radius: var(--radius-sm); background: var(--evt-bg, var(--bg-surface-3)); color: var(--text-primary); border: 1px solid var(--evt-border, var(--border)); box-shadow: inset 3px 0 0 var(--evt-color, var(--text-tertiary)); cursor: pointer; z-index: 1; transition: filter var(--duration-fast) var(--ease); }
+.tg-event:hover { filter: brightness(1.08); z-index: 2; }
+.tg-event.readonly, .tg-allday-item.readonly { cursor: default; }
+.tg-event.compact { justify-content: center; padding-top: 0; padding-bottom: 0; }
+.tg-event-title { font-size: 11px; font-weight: 700; line-height: 1.25; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tg-event-time { font-family: var(--font-mono); font-feature-settings: "tnum" 1; font-size: 9.5px; color: var(--text-secondary); white-space: nowrap; }
+.tg-event:focus-visible, .tg-allday-item:focus-visible { outline: 2px solid var(--club); outline-offset: 1px; }
+
+.tg-event.spiel, .tg-allday-item.spiel { --evt-color: var(--success); --evt-bg: var(--success-dim); --evt-border: var(--success-border); }
+.tg-event.training, .tg-allday-item.training { --evt-color: var(--blue-bright); --evt-bg: var(--blue-glow-2); --evt-border: var(--border-cool); }
+.tg-event.event, .tg-allday-item.event { --evt-color: var(--orange); --evt-bg: var(--orange-glow-2); --evt-border: var(--border-warm); }
+.tg-event.geburtstag, .tg-allday-item.geburtstag { --evt-color: var(--purple); --evt-bg: var(--purple-dim); --evt-border: var(--purple-border); }
+.tg-event.arbeit, .tg-allday-item.arbeit { --evt-color: var(--danger); --evt-bg: var(--danger-dim); --evt-border: var(--danger-border); }
+
+.tg-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--blue-bright); z-index: 3; pointer-events: none; }
+.tg-now::before { content: ''; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--blue-bright); }
+
+.tg-routine-toggle { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); cursor: pointer; user-select: none; }
+.tg-routine-toggle input { accent-color: var(--club); }
+
+@media (max-width: 600px) {
+  .tg-card { padding: var(--space-2); --tg-gutter: 40px; }
+  .tg-event-title { font-size: 10.5px; }
+}

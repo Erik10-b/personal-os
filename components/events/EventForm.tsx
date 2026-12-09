@@ -33,11 +33,14 @@ export function EventForm({
   area,
   event,
   defaultDate,
+  defaultTime,
   onClose,
 }: {
   area: EventArea;
   event?: EventRow;
   defaultDate?: string;
+  /** HH:MM, z. B. aus einem Klick ins Wochenraster */
+  defaultTime?: string;
   onClose: () => void;
 }) {
   const isEdit = Boolean(event);
@@ -45,7 +48,7 @@ export function EventForm({
   const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
 
   const startDate = toLocalDate(event?.starts_at ?? null) || defaultDate || todayStr;
-  const startTime = toLocalTime(event?.starts_at ?? null) || "09:00";
+  const startTime = toLocalTime(event?.starts_at ?? null) || defaultTime || "09:00";
   const endDate = toLocalDate(event?.ends_at ?? null);
   const endTime = toLocalTime(event?.ends_at ?? null);
 

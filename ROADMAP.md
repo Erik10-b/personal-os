@@ -14,6 +14,8 @@
 - [ ] Hermes auf Oracle + Telegram-Bot live (`../hermes/SETUP.md`)
 - [ ] Abendübersicht 20:00 per Telegram
 
+**Ausnahme:** Wochen-/Tagesansicht im Kalender (bewusst entschieden 09.12.2026)
+
 **Stabilisierung (erlaubt trotz Freeze):**
 
 | Punkt | Stand |

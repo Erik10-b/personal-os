@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { EventRow } from "@/lib/types";
 import { APP_TIME_ZONE } from "@/lib/dateUtils";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const ROUTINES_KEY = "personal-os.termine.routinen";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -14,7 +15,7 @@ function toDateKey(d: Date) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-function pillClassFor(event: EventRow): string {
+export function pillClassFor(event: EventRow): string {
   const cat = (event.category ?? "").toLowerCase();
   if (cat.startsWith("outlook")) return "arbeit";
   if (cat.includes("fußball") || cat.includes("fussball")) return "spiel";
@@ -50,6 +51,26 @@ export function CalendarView({
   const today = new Date();
   const [cursor, setCursor] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
   const [selected, setSelected] = useState(toDateKey(today));
+  // Wiederkehrende Outlook-Termine (Routinen) im Monatsraster standardmäßig ausblenden.
+  const [showRoutines, setShowRoutines] = useState(false);
+
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Browser-Zustand erst nach dem Laden lesen
+      setShowRoutines(window.localStorage.getItem(ROUTINES_KEY) === "1");
+    } catch {
+      // localStorage nicht verfügbar → Standard (ausgeblendet)
+    }
+  }, []);
+
+  function toggleRoutines(next: boolean) {
+    setShowRoutines(next);
+    try {
+      window.localStorage.setItem(ROUTINES_KEY, next ? "1" : "0");
+    } catch {
+      // nur bis zum Neuladen gemerkt
+    }
+  }
 
   const eventsByDay = useMemo(() => {
     const map = new Map<string, EventRow[]>();
@@ -112,9 +133,15 @@ export function CalendarView({
             </svg>
           </button>
         </div>
-        <button className="cal-today-btn" onClick={goToday}>
-          Heute
-        </button>
+        <div className="cal-nav">
+          <label className="tg-routine-toggle">
+            <input type="checkbox" checked={showRoutines} onChange={(e) => toggleRoutines(e.target.checked)} />
+            Routinen einblenden
+          </label>
+          <button className="cal-today-btn" onClick={goToday}>
+            Heute
+          </button>
+        </div>
       </div>
 
       <div className="cal-layout">
@@ -133,8 +160,10 @@ export function CalendarView({
               const isWeekend = date.getDay() === 0 || date.getDay() === 6;
               const isToday = key === toDateKey(today);
               const isSelected = key === selected;
-              const visiblePills = dayEvents.slice(0, 2);
-              const more = dayEvents.length - visiblePills.length;
+              // Detailspalte zeigt weiter ALLE Termine; im Raster nur nicht wiederkehrende (außer eingeblendet)
+              const shown = showRoutines ? dayEvents : dayEvents.filter((event) => !event.recurring);
+              const visiblePills = shown.slice(0, 2);
+              const more = shown.length - visiblePills.length;
 
               return (
                 <div

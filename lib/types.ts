@@ -17,6 +17,8 @@ export interface EventRow {
   color: string | null;
   created_at: string;
   updated_at: string;
+  /** Nur Outlook: aus einer Serie (RRULE) expandiert. Eigene Termine gelten als nicht wiederkehrend. */
+  recurring?: boolean;
 }
 
 export interface TodoRow {
