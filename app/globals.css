@@ -1612,3 +1612,33 @@ body:has(.auth-shell) { padding-bottom:0; }
   .tg-card { padding: var(--space-2); --tg-gutter: 40px; }
   .tg-event-title { font-size: 10.5px; }
 }
+
+/* ═══ Kalender: Farben nach Terminart (nur Outlook-Termine, lib/calendar/colors.ts; .tg-kind-* / .cal-kind-*) ═══ */
+/* Hier anpassen: -bg = Hintergrund, -bar = linker Rand / Punkt. Schrift überall --kind-text (Kontrast ≥ 6:1, WCAG AA). */
+:root {
+  --kind-text: #1f2421;
+  --kind-text-muted: #4a524d;
+  --kind-focus-bg: #e4ecfb;       --kind-focus-bar: #4f74c4;
+  --kind-sport-bg: #dff1e4;       --kind-sport-bar: #3f9158;
+  --kind-break-bg: #f3f2ee;       --kind-break-bar: #cfcabd;
+  --kind-partner-bg: #fbe4ec;     --kind-partner-bar: #c25b82;
+  --kind-system-bg: #f0f0f3;      --kind-system-bar: #c3c3cf;
+  --kind-appointment-bg: #ffd9b3; --kind-appointment-bar: #e06c00;
+}
+.tg-kind-focus, .cal-kind-focus { --kind-bg: var(--kind-focus-bg); --kind-bar: var(--kind-focus-bar); }
+.tg-kind-sport, .cal-kind-sport { --kind-bg: var(--kind-sport-bg); --kind-bar: var(--kind-sport-bar); }
+.tg-kind-break, .cal-kind-break { --kind-bg: var(--kind-break-bg); --kind-bar: var(--kind-break-bar); }
+.tg-kind-partner, .cal-kind-partner { --kind-bg: var(--kind-partner-bg); --kind-bar: var(--kind-partner-bar); }
+.tg-kind-system, .cal-kind-system { --kind-bg: var(--kind-system-bg); --kind-bar: var(--kind-system-bar); }
+.tg-kind-appointment, .cal-kind-appointment { --kind-bg: var(--kind-appointment-bg); --kind-bar: var(--kind-appointment-bar); }
+
+.tg-event[class*="tg-kind-"], .tg-allday-item[class*="tg-kind-"], .cal-event-pill[class*="cal-kind-"] {
+  --evt-bg: var(--kind-bg); --evt-color: var(--kind-bar); --evt-border: color-mix(in srgb, var(--kind-bar) 35%, transparent); color: var(--kind-text);
+}
+.tg-allday-item[class*="tg-kind-"] { box-shadow: inset 3px 0 0 var(--kind-bar); }
+.tg-event[class*="tg-kind-"] .tg-event-time { color: var(--kind-text-muted); }
+.cal-event-card[class*="cal-kind-"] { --evt-color: var(--kind-bar); }
+
+.tg-kind-legend, .cal-kind-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: 11px; color: var(--text-secondary); }
+.tg-kind-legend li, .cal-kind-legend li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tg-kind-legend span, .cal-kind-legend span { width: 9px; height: 9px; border-radius: 50%; background: var(--kind-bar); box-shadow: 0 0 0 2px var(--kind-bg); }

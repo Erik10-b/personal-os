@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { EventRow } from "@/lib/types";
 import { APP_TIME_ZONE } from "@/lib/dateUtils";
 import { routineEventIds } from "@/lib/calendar/routines";
+import { kindClassFor } from "@/lib/calendar/colors";
+import { KindLegend } from "./KindLegend";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const ROUTINES_KEY = "personal-os.termine.routinen";
@@ -148,6 +150,8 @@ export function CalendarView({
         </div>
       </div>
 
+      <KindLegend prefix="cal" />
+
       <div className="cal-layout">
         <div className="cal-grid-card">
           <div className="cal-weekdays">
@@ -187,7 +191,7 @@ export function CalendarView({
                   {visiblePills.length > 0 && (
                     <div className="cal-events">
                       {visiblePills.map((event) => (
-                        <span key={event.id} className={`cal-event-pill ${pillClassFor(event)}`}>
+                        <span key={event.id} className={`cal-event-pill ${kindClassFor(event, "cal") ?? pillClassFor(event)}`}>
                           <span className="dot" />
                           <span className="text">{event.title}</span>
                         </span>
@@ -222,7 +226,7 @@ export function CalendarView({
               {selectedEvents.map((event) => (
                 <div
                   key={event.id}
-                  className={`cal-event-card ${pillClassFor(event)}`}
+                  className={`cal-event-card ${kindClassFor(event, "cal") ?? pillClassFor(event)}`}
                   onClick={() => onSelectEvent(event)}
                 >
                   <div className="cal-event-time">

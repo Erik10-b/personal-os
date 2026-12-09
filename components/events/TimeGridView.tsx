@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import type { EventRow } from "@/lib/types";
 import { pillClassFor } from "./CalendarView";
+import { KindLegend } from "./KindLegend";
+import { kindClassFor } from "@/lib/calendar/colors";
 import {
   GRID_END_HOUR,
   GRID_HEIGHT_PX,
@@ -105,6 +107,8 @@ export function TimeGridView({
         </button>
       </div>
 
+      <KindLegend prefix="tg" />
+
       <div className={`tg-card ${isWeek ? "tg-week" : "tg-day"}`}>
         <div className="tg-inner">
           <div className="tg-head">
@@ -137,7 +141,7 @@ export function TimeGridView({
                       type="button"
                       className={[
                         "tg-allday-item",
-                        pillClassFor(item.event),
+                        kindClassFor(item.event, "tg") ?? pillClassFor(item.event),
                         readonly ? "readonly" : "",
                         item.continuesBefore ? "cont-before" : "",
                         item.continuesAfter ? "cont-after" : "",
@@ -183,7 +187,7 @@ export function TimeGridView({
                           type="button"
                           className={[
                             "tg-event",
-                            pillClassFor(block.event),
+                            kindClassFor(block.event, "tg") ?? pillClassFor(block.event),
                             readonly ? "readonly" : "",
                             block.height < SHOW_TIME_MIN_PX ? "compact" : "",
                           ].filter(Boolean).join(" ")}
