@@ -30,6 +30,19 @@ describe("normalizeTitle", () => {
     expect(normalizeTitle("PAUSE - ESSEN")).toBe("pause - essen");
     expect(normalizeTitle("Pause — Essen")).toBe("pause - essen");
   });
+
+  it("Emojis und Variation Selectors werden ignoriert", () => {
+    expect(normalizeTitle("🧠 Work 3")).toBe("work 3");
+    expect(normalizeTitle("🧠Work 3")).toBe("work 3");
+    expect(normalizeTitle("☕️ Pause – Essen")).toBe("pause - essen"); // ☕ mit Variation Selector
+    expect(normalizeTitle("☕︎Pause - Essen")).toBe("pause - essen"); // Text-Variante, ohne Leerzeichen
+    expect(normalizeTitle("Work 3 👍🏽")).toBe("work 3"); // Hautton
+    expect(normalizeTitle("👨‍💻 Coden")).toBe("coden"); // ZWJ-Sequenz
+  });
+
+  it("Titel nur aus Emojis bleibt unterscheidbar", () => {
+    expect(normalizeTitle("🎉")).not.toBe(normalizeTitle("🍕"));
+  });
 });
 
 describe("routineEventIds", () => {
@@ -45,6 +58,12 @@ describe("routineEventIds", () => {
 
   it("Schreibweisen 'Pause – Essen' / 'Pause - Essen' / 'pause - essen ' zählen zusammen", () => {
     const events = [ev("Pause – Essen", day(8)), ev("Pause - Essen", day(9)), ev(" pause - essen ", day(10))];
+    const ids = routineEventIds(events);
+    expect(events.every((e) => ids.has(e.id))).toBe(true);
+  });
+
+  it("'🧠 Work 3' Mo/Di + '🧠Work 3' Mi (ohne Leerzeichen) → Routine", () => {
+    const events = [ev("🧠 Work 3", day(7)), ev("🧠 Work 3", day(8)), ev("🧠Work 3", day(9))];
     const ids = routineEventIds(events);
     expect(events.every((e) => ids.has(e.id))).toBe(true);
   });

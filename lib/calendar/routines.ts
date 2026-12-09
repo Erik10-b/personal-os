@@ -12,13 +12,24 @@ import { weekDays } from "./layout";
 
 export const ROUTINE_MIN_PER_WEEK = 3;
 
-/** Titel vergleichbar machen: getrimmt, Groß-/Kleinschreibung egal, "–"/"—" wie "-", Leerraum zusammengefasst. */
-export function normalizeTitle(title: string): string {
-  return title
-    .trim()
+/** Emojis samt Variation Selectors (FE0E/FE0F), Verbindern (ZWJ), Hautton-Modifikatoren, Flaggen und Keycaps. */
+const EMOJI_PARTS = /[\p{Extended_Pictographic}\p{Emoji_Modifier}\u{1F1E6}-\u{1F1FF}︎️‍⃣]/gu;
+
+function clean(text: string): string {
+  return text
     .toLocaleLowerCase("de-DE")
     .replace(/[–—−]/g, "-")
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Titel vergleichbar machen: Emojis ignoriert (so zählen "🧠 Work 3" und "🧠Work 3" gleich),
+ * getrimmt, Groß-/Kleinschreibung egal, "–"/"—" wie "-", Leerraum zusammengefasst.
+ * Besteht ein Titel nur aus Emojis, bleiben sie erhalten, damit solche Titel unterscheidbar bleiben.
+ */
+export function normalizeTitle(title: string): string {
+  return clean(title.replace(EMOJI_PARTS, " ")) || clean(title);
 }
 
 /** Montag (YYYY-MM-DD) der Berliner Kalenderwoche, in der der Termin beginnt. */
