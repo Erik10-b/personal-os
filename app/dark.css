@@ -200,13 +200,9 @@ html[data-theme="dark"] :is(.neka-quick a, .tr-start:not(:disabled)):hover { bac
 
 /* Bildflächen */
 html[data-theme="dark"] .neka-portrait-art {
-  background-image:
-    linear-gradient(90deg, var(--overlay-art), transparent 47%),
-    linear-gradient(180deg, transparent 38%, var(--bg-base) 99%),
-    url('/sport-editorial.png');
-  filter: brightness(.68) saturate(.58);
+  background-image: url('/sport-editorial-dark.webp');
   mask-image:
-    linear-gradient(to bottom, transparent, #000 10%, #000 64%, transparent 98%),
+    linear-gradient(to bottom, transparent, #000 10%, #000 74%, transparent 98%),
     linear-gradient(to right, transparent, #000 22%, #000 77%, transparent);
   mask-composite: intersect;
 }
@@ -228,9 +224,10 @@ html[data-theme="dark"] .auth-scene {
 }
 html[data-theme="dark"] .auth-sport {
   mix-blend-mode: normal;
-  filter: brightness(.62) saturate(.55);
-  mask-image: radial-gradient(ellipse 52% 65% at 50% 50%, #000 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 52% 65% at 50% 50%, #000 55%, transparent 100%);
 }
+html[data-theme="dark"] .auth-sport-light { display: none; }
+html[data-theme="dark"] .auth-sport-dark { display: block; }
 html[data-theme="dark"] .auth-orbit { border-color: var(--border); }
 html[data-theme="dark"] .auth-scene-bottom span { background: var(--bg-surface); border-color: var(--border); }
 html[data-theme="dark"] .hero-banner.has-image {

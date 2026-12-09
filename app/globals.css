@@ -1098,6 +1098,7 @@ body:has(.auth-shell) { padding-bottom:0; }
 .auth-scene-top { position:absolute; inset:30px 30px auto; display:flex; justify-content:space-between; font-size:9px; letter-spacing:.13em; z-index:2; }
 .auth-sport { position:absolute; inset:35px 10% -20px; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse 72% 65% at 50% 50%,#000 45%,transparent 90%); animation:os-art-in 900ms cubic-bezier(.22,1,.36,1) 80ms backwards; }
 .auth-sport img { object-fit:cover; object-position:center 45%; }
+.auth-sport-dark { display:none; }
 .auth-orbit { position:absolute; width:70%; aspect-ratio:1; border:1px solid #879e7f30; border-radius:50%; left:15%; top:22%; }
 .auth-orbit-two { width:90%; left:5%; top:14%; }
 .auth-scene-bottom { position:absolute; bottom:28px; left:30px; right:30px; z-index:2; display:flex; flex-wrap:wrap; gap:8px; }
