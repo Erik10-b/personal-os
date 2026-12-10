@@ -4,8 +4,10 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { EventArea } from "@/lib/types";
 
-function pathForArea(area: EventArea) {
-  return area === "fussball" ? "/fussball" : "/termine";
+/** Der Kalender zeigt alle Bereiche, Fußball-Termine stehen zusätzlich unter /fussball. */
+function revalidateEvents(area: EventArea) {
+  revalidatePath("/termine");
+  if (area === "fussball") revalidatePath("/fussball");
 }
 
 export async function createEvent(formData: FormData) {
@@ -25,7 +27,7 @@ export async function createEvent(formData: FormData) {
   });
 
   if (error) throw error;
-  revalidatePath(pathForArea(area));
+  revalidateEvents(area);
 }
 
 export async function updateEvent(formData: FormData) {
@@ -45,7 +47,7 @@ export async function updateEvent(formData: FormData) {
     .eq("id", id);
 
   if (error) throw error;
-  revalidatePath(pathForArea(area));
+  revalidateEvents(area);
 }
 
 export async function deleteEvent(formData: FormData) {
@@ -55,5 +57,5 @@ export async function deleteEvent(formData: FormData) {
 
   const { error } = await supabase.from("events").delete().eq("id", id);
   if (error) throw error;
-  revalidatePath(pathForArea(area));
+  revalidateEvents(area);
 }

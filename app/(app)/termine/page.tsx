@@ -11,7 +11,7 @@ export default async function TerminePage({
   const { view } = await searchParams;
   const now = new Date();
   const [ownEvents, outlookEvents] = await Promise.all([
-    getEvents("allgemein"),
+    getEvents(),
     getOutlookEvents(addDays(now, -60), addDays(now, 180)),
   ]);
   const events = [...ownEvents, ...outlookEvents].sort(
@@ -22,7 +22,7 @@ export default async function TerminePage({
     <EventsPageClient
       area="allgemein"
       title="Termine"
-      description="Alle allgemeinen Termine, chronologisch sortiert."
+      description="Alle Termine, chronologisch sortiert."
       events={events}
       initialView={view}
     />

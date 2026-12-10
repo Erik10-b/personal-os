@@ -186,7 +186,10 @@ export async function POST(request: Request) {
 
   revalidatePath("/heute");
   if (item.type === "todo") revalidatePath(item.area === "arbeit" ? "/arbeit" : "/erik/todos");
-  if (item.type === "event") revalidatePath(item.area === "fussball" ? "/fussball" : "/termine");
+  if (item.type === "event") {
+    revalidatePath("/termine");
+    if (item.area === "fussball") revalidatePath("/fussball");
+  }
   if (item.type === "note") revalidatePath("/arbeit");
 
   return Response.json({ ok: true, type: item.type, id: result.data.id });

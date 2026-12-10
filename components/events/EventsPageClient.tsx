@@ -155,7 +155,7 @@ export function EventsPageClient({
 
       {editing && (
         <EventForm
-          area={area}
+          area={editing === "new" ? area : editing.area}
           event={editing === "new" ? undefined : editing}
           defaultDate={editing === "new" ? selectedDate : undefined}
           defaultTime={editing === "new" ? selectedTime : undefined}
