@@ -10,7 +10,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <section className="auth-scene" aria-label="Personal OS Sportmotiv">
         <div className="auth-scene-top"><span>PERSONAL OS</span><span>01 / PRIVAT</span></div>
         <div className="auth-orbit auth-orbit-one" aria-hidden="true"/><div className="auth-orbit auth-orbit-two" aria-hidden="true"/>
-        <div className="auth-sport"><Image src="/sport-editorial.png" alt="Fußballspieler im Seitenprofil mit einem Ball" fill sizes="(max-width: 760px) 100vw, 50vw" priority/></div>
+        <div className="auth-sport">
+          <Image className="auth-sport-light" src="/sport-editorial.png" alt="Fußballspieler im Seitenprofil mit einem Ball" fill sizes="50vw" fetchPriority="high"/>
+          <Image className="auth-sport-dark" src="/sport-editorial-dark.webp" alt="Fußballspieler im Seitenprofil mit einem Ball" fill sizes="50vw" fetchPriority="high"/>
+        </div>
         <div className="auth-scene-bottom"><span>Finanzen</span><span>Planung</span><span>Training</span></div>
       </section>
       <section className="auth-form-side" aria-labelledby="login-heading">

@@ -286,7 +286,7 @@ function TeamBadge({
           <span
             key={id}
             className="padel-mini-avatar"
-            style={{ background: `linear-gradient(135deg, ${cv} 0%, color-mix(in srgb, ${cv} 65%, black) 100%)` }}
+            style={{ ["--padel-avatar-accent" as string]: cv }}
           >
             {playerName(id).slice(0, 2).toUpperCase()}
           </span>
@@ -642,7 +642,7 @@ function SpielerView({
           const st = stats[p.id];
           return (
             <div className="padel-player-row" key={p.id}>
-              <div className="padel-avatar" style={{ ["--pcolor" as string]: PLAYER_PALETTE[i % PLAYER_PALETTE.length] }}>
+              <div className="padel-avatar" style={{ ["--padel-avatar-accent" as string]: PLAYER_PALETTE[i % PLAYER_PALETTE.length] }}>
                 {(p.name || "?").slice(0, 2).toUpperCase()}
               </div>
               <input
@@ -1027,7 +1027,7 @@ function PodiumSlot({ place, player }: { place: 1 | 2 | 3; player: ReturnType<ty
   const cv = place === 1 ? "var(--gold)" : place === 2 ? "var(--silver)" : "var(--bronze)";
   return (
     <div className={`padel-podium-slot p${place}`}>
-      <div className="padel-podium-avatar" style={{ background: `linear-gradient(135deg, ${cv} 0%, color-mix(in srgb, ${cv} 60%, black) 100%)` }}>
+      <div className="padel-podium-avatar" style={{ ["--padel-avatar-accent" as string]: cv }}>
         {player.name.slice(0, 2).toUpperCase()}
       </div>
       <div className="padel-podium-medal">{medal}</div>

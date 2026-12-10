@@ -32,7 +32,7 @@ export function NetWorthChart({ snapshots }: { snapshots: NetWorthSnapshotRow[] 
               fontSize: 12,
             }}
           />
-          <Line type="monotone" dataKey="amount" stroke="var(--mod-finanzielles, #10B981)" strokeWidth={2} dot={false} />
+          <Line type="monotone" dataKey="amount" stroke="var(--chart-net-worth, var(--mod-finanzielles, #10B981))" strokeWidth={2} dot={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

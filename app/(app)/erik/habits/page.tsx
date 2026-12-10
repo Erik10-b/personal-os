@@ -151,7 +151,7 @@ function MonthlyView({ habits }: { habits: HabitWithLogs[] }) {
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ filter: "drop-shadow(0 0 5px rgba(16,185,129,0.5))" }}
+              style={{ filter: "drop-shadow(0 0 5px var(--chart-glow, rgba(16,185,129,0.5)))" }}
             />
             {tickIndices.map((i) => (
               <text
@@ -184,7 +184,7 @@ function MonthlyView({ habits }: { habits: HabitWithLogs[] }) {
                 strokeDasharray={`${gaugeCirc.toFixed(2)}`}
                 strokeDashoffset={`${gaugeOffset.toFixed(2)}`}
                 strokeLinecap="round"
-                style={{ filter: "drop-shadow(0 0 6px rgba(16,185,129,0.5))" }}
+                style={{ filter: "drop-shadow(0 0 6px var(--chart-glow, rgba(16,185,129,0.5)))" }}
               />
             </svg>
             <div className="habit-gauge-inner">
