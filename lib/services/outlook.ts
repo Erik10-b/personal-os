@@ -8,7 +8,9 @@ import type { EventRow } from "@/lib/types";
  * Nichts davon wird in Supabase gespeichert. Die URL darf nie geloggt oder an den Client gegeben werden.
  */
 
-const CACHE_SECONDS = 15 * 60;
+/** So alt dürfen angezeigte Outlook-Termine höchstens sein (außer Outlook antwortet nicht). */
+const CACHE_SECONDS = 60;
+const FETCH_TIMEOUT_MS = 5000;
 
 // Große, ungenutzte Eigenschaften (v. a. HTML-Beschreibungen) vor dem Cachen entfernen,
 // damit der Cache-Eintrag klein bleibt.
@@ -29,25 +31,44 @@ function stripUnusedProps(ics: string): string {
   return out.join("\r\n");
 }
 
+async function fetchOutlookIcs(): Promise<string> {
+  const url = process.env.OUTLOOK_ICS_URL;
+  if (!url) return "";
+  const res = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`ICS-Abruf fehlgeschlagen (HTTP ${res.status})`);
+  return stripUnusedProps(await res.text());
+}
+
 /**
  * Bewusst unstable_cache statt fetch(..., { next: { revalidate } }):
  * Der fetch-Cache schreibt bei Einträgen über 2 MB die volle URL in eine Warnung.
- * unstable_cache loggt nur den Funktionsnamen. Die URL wird hier gelesen und
+ * unstable_cache loggt nur den Funktionsnamen. Die URL wird in fetchOutlookIcs gelesen und
  * nicht als Argument übergeben, damit sie nicht im Cache-Key steht. Das Argument ist nur
  * ein Hash der URL, damit ein URL-Wechsel nicht den alten Feed aus dem Cache liefert.
  */
-const loadOutlookIcs = unstable_cache(
+const loadCachedIcs = unstable_cache(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  async function loadOutlookIcs(_urlHash: string): Promise<string> {
-    const url = process.env.OUTLOOK_ICS_URL;
-    if (!url) return "";
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error(`ICS-Abruf fehlgeschlagen (HTTP ${res.status})`);
-    return stripUnusedProps(await res.text());
+  async function loadCachedIcs(_urlHash: string): Promise<{ ics: string; fetchedAt: number }> {
+    return { ics: await fetchOutlookIcs(), fetchedAt: Date.now() };
   },
-  ["outlook-ics"],
+  ["outlook-ics-v2"],
   { revalidate: CACHE_SECONDS }
 );
+
+/**
+ * unstable_cache liefert nach Ablauf noch einmal den alten Stand und lädt erst im Hintergrund neu.
+ * Nach längerer Pause wären das beliebig alte Termine, deshalb wird dann direkt abgerufen.
+ * Der alte Stand bleibt nur die Rückfallebene, falls Outlook nicht antwortet.
+ */
+async function loadOutlookIcs(urlHash: string): Promise<string> {
+  const cached = await loadCachedIcs(urlHash);
+  if (Date.now() - cached.fetchedAt <= CACHE_SECONDS * 1000) return cached.ics;
+  try {
+    return await fetchOutlookIcs();
+  } catch {
+    return cached.ics;
+  }
+}
 
 function paramText(value: ParameterValue | undefined): string {
   if (!value) return "";
