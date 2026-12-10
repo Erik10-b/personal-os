@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { EventArea, EventRow } from "@/lib/types";
-import { EventList } from "./EventList";
 import { EventForm } from "./EventForm";
 import { CalendarView } from "./CalendarView";
 import { TimeGridView } from "./TimeGridView";
@@ -10,17 +9,16 @@ import { DayTimeline } from "./DayTimeline";
 import { addDaysToKey, todayKey } from "@/lib/dateUtils";
 import { dayTitle, weekDays, weekTitle } from "@/lib/calendar/layout";
 
-type Mode = "month" | "week" | "day" | "list";
+type Mode = "month" | "week" | "day";
 
 const MODES: { mode: Mode; label: string }[] = [
   { mode: "month", label: "Monat" },
   { mode: "week", label: "Woche" },
   { mode: "day", label: "Tag" },
-  { mode: "list", label: "Liste" },
 ];
 
-/** ?view=monat|woche|tag|liste */
-const VIEW_PARAM: Record<string, Mode> = { monat: "month", woche: "week", tag: "day", liste: "list" };
+/** ?view=monat|woche|tag */
+const VIEW_PARAM: Record<string, Mode> = { monat: "month", woche: "week", tag: "day" };
 const STORAGE_KEY = "personal-os.termine.ansicht";
 const MOBILE_QUERY = "(max-width: 767px)";
 
@@ -154,7 +152,6 @@ export function EventsPageClient({
           onCreateAt={createAt}
         />
       )}
-      {mode === "list" && <EventList events={events} onSelect={openEvent} />}
 
       {editing && (
         <EventForm
