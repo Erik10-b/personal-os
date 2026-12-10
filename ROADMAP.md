@@ -49,4 +49,4 @@
 ## Ideen für später
 *(hier eintragen statt umsetzen)*
 
--
+- Windows-Widgets für Personal OS (z. B. nächste Termine und offene Aufgaben im Widget-Bereich) (10.12.2026)
