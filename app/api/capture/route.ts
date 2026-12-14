@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
+import { syncOutlookEvent } from "@/lib/outlook/sync";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { parseCapturePayload, type CaptureItem } from "@/lib/capture/parsePayload";
 
@@ -61,6 +62,7 @@ async function insertItem(supabase: AdminClient, userId: string, item: CaptureIt
         ends_at: item.ends_at,
         note: item.note,
         category: item.category,
+        reminder_minutes: item.reminder_minutes,
       })
       .select("id")
       .single();
@@ -156,7 +158,8 @@ export async function POST(request: Request) {
   if (idempotencyKey) {
     const claim = await claimKey(supabase, userId, idempotencyKey, item.type);
     if (claim.kind === "duplicate") {
-      return Response.json({ ok: true, duplicate: true, type: claim.type, id: claim.id });
+      const outlook = claim.type === "event" ? await syncOutlookEvent(userId,claim.id) : undefined;
+      return Response.json({ ok: true, duplicate: true, type: claim.type, id: claim.id, ...(outlook ? {outlook_sync:outlook} : {}) });
     }
     if (claim.kind === "busy") {
       return Response.json({ ok: false, error: "gleicher Eintrag wird gerade gespeichert" }, { status: 409 });
@@ -192,5 +195,6 @@ export async function POST(request: Request) {
   }
   if (item.type === "note") revalidatePath("/arbeit");
 
-  return Response.json({ ok: true, type: item.type, id: result.data.id });
+  const outlook = item.type === "event" ? await syncOutlookEvent(userId,result.data.id) : undefined;
+  return Response.json({ ok: true, type: item.type, id: result.data.id, ...(outlook ? {outlook_sync:outlook} : {}) });
 }

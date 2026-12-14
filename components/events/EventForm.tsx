@@ -182,6 +182,10 @@ export function EventForm({
         </details>
 
         <div className="form-row">
+          <label htmlFor="reminder_minutes">Outlook-Erinnerung (Minuten vorher)</label>
+          <input className="input mono" id="reminder_minutes" name="reminder_minutes" type="number" min={0} max={10080} step={1} required defaultValue={event?.reminder_minutes ?? 30} />
+        </div>
+        <div className="form-row">
           <label htmlFor="note">Notiz</label>
           <textarea className="textarea" id="note" name="note" defaultValue={event?.note ?? ""} placeholder="optional" />
         </div>
