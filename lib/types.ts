@@ -19,6 +19,7 @@ export interface EventRow {
   updated_at: string;
   /** Nur Outlook: aus einer Serie (RRULE) expandiert. Eigene Termine gelten als nicht wiederkehrend. */
   recurring?: boolean;
+  reminder_minutes?: number;
 }
 
 export interface TodoRow {

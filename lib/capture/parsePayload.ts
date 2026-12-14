@@ -23,6 +23,7 @@ export type CaptureItem =
       ends_at: string | null;
       note: string | null;
       category: string | null;
+      reminder_minutes: number;
     }
   | {
       type: "note";
@@ -142,9 +143,13 @@ function parseItem(b: Record<string, unknown>): { ok: true; item: CaptureItem } 
     const category = optionalText(b.category, 50);
     if (category === undefined) return { ok: false, error: "category ungültig (max. 50 Zeichen)" };
 
+    const reminder = b.reminder_minutes === undefined ? 30 : b.reminder_minutes;
+    if (typeof reminder !== "number" || !Number.isInteger(reminder) || reminder < 0 || reminder > 10080) {
+      return { ok: false, error: "reminder_minutes ungültig (0–10080)" };
+    }
     return {
       ok: true,
-      item: { type: "event", area, title, starts_at: b.starts_at, ends_at, note, category },
+      item: { type: "event", area, title, starts_at: b.starts_at, ends_at, note, category, reminder_minutes: reminder },
     };
   }
 
